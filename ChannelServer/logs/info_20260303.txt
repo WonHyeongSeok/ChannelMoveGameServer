@@ -1,0 +1,35 @@
+[2026-03-03 21:16:45.210] [INFO   ] [ServerConfig] Loaded: channel_server.cfg (1 entries)
+[2026-03-03 21:16:45.211] [INFO   ] ================================================
+[2026-03-03 21:16:45.211] [INFO   ]  ChannelServer starting on port 9090
+[2026-03-03 21:16:45.211] [INFO   ] ================================================
+[2026-03-03 21:16:45.212] [INFO   ] ChannelServer: listening on port 9090
+[2026-03-03 21:16:45.213] [INFO   ] ChannelServer: running  (Ctrl+C to stop)
+[2026-03-03 21:25:11.162] [INFO   ] [ServerConfig] Loaded: channel_server.cfg (1 entries)
+[2026-03-03 21:25:11.162] [INFO   ] ================================================
+[2026-03-03 21:25:11.162] [INFO   ]  ChannelServer starting on port 9090
+[2026-03-03 21:25:11.162] [INFO   ] ================================================
+[2026-03-03 21:25:11.164] [INFO   ] ChannelServer: listening on port 9090
+[2026-03-03 21:25:11.164] [INFO   ] ChannelServer: running  (Ctrl+C to stop)
+[2026-03-03 21:25:11.195] [INFO   ] ChannelSession: GameServer connected
+[2026-03-03 21:25:11.195] [INFO   ] ChannelManager: GS registered  id=1  ch=Channel A  127.0.0.1:8080  maxPlayers=10
+[2026-03-03 21:25:11.196] [INFO   ] ChannelPacketHandler: session registered for server 1
+[2026-03-03 21:25:31.521] [INFO   ] ChannelManager: GS unregistered  id=1  ch=Channel A
+[2026-03-03 21:25:31.521] [INFO   ] ChannelSession: GS unregistered on disconnect  id=1
+[2026-03-03 21:34:28.434] [INFO   ] [ServerConfig] Loaded: channel_server.cfg (1 entries)
+[2026-03-03 21:34:28.434] [INFO   ] ================================================
+[2026-03-03 21:34:28.434] [INFO   ]  ChannelServer starting on port 9090
+[2026-03-03 21:34:28.434] [INFO   ] ================================================
+[2026-03-03 21:34:28.435] [INFO   ] ChannelServer: listening on port 9090
+[2026-03-03 21:34:28.435] [INFO   ] ChannelServer: running  (Ctrl+C to stop)
+[2026-03-03 21:34:28.444] [INFO   ] ChannelSession: GameServer connected
+[2026-03-03 21:34:28.444] [INFO   ] ChannelManager: GS registered  id=1  ch=Channel A  127.0.0.1:8080  maxPlayers=10
+[2026-03-03 21:34:28.444] [INFO   ] ChannelPacketHandler: session registered for server 1
+[2026-03-03 21:41:01.037] [INFO   ] [ServerConfig] Loaded: channel_server.cfg (1 entries)
+[2026-03-03 21:41:01.037] [INFO   ] ================================================
+[2026-03-03 21:41:01.037] [INFO   ]  ChannelServer starting on port 9090
+[2026-03-03 21:41:01.037] [INFO   ] ================================================
+[2026-03-03 21:41:01.038] [INFO   ] ChannelServer: listening on port 9090
+[2026-03-03 21:41:01.038] [INFO   ] ChannelServer: running  (Ctrl+C to stop)
+[2026-03-03 21:41:01.052] [INFO   ] ChannelSession: GameServer connected
+[2026-03-03 21:41:01.052] [INFO   ] ChannelManager: GS registered  id=1  ch=Channel A  127.0.0.1:8080  maxPlayers=10
+[2026-03-03 21:41:01.052] [INFO   ] ChannelPacketHandler: session registered for server 1

@@ -1,0 +1,43 @@
+[2026-03-03 21:41:01.039] [INFO   ] [ServerConfig] Loaded: server.cfg (8 entries)
+[2026-03-03 21:41:01.040] [INFO   ] ================================================
+[2026-03-03 21:41:01.040] [INFO   ]  GameServer  id=1  ch="Channel A"  port=8080
+[2026-03-03 21:41:01.040] [INFO   ] ================================================
+[2026-03-03 21:41:01.041] [INFO   ] [Redis] Connected  127.0.0.1:6379
+[2026-03-03 21:41:01.041] [INFO   ] [Init] Redis (real) connected  127.0.0.1:6379
+[2026-03-03 21:41:01.041] [INFO   ] [Init] DBWorker started
+[2026-03-03 21:41:01.049] [INFO   ] [Init] ZoneManager loaded
+[2026-03-03 21:41:01.050] [INFO   ] [Init] ZoneShardManager seeded (3 zones)
+[2026-03-03 21:41:01.050] [INFO   ] [Init] ItemManager loaded
+[2026-03-03 21:41:01.050] [INFO   ] [Init] SkillManager loaded
+[2026-03-03 21:41:01.050] [INFO   ] [Init] QuestManager loaded
+[2026-03-03 21:41:01.050] [INFO   ] [Init] NpcManager loaded
+[2026-03-03 21:41:01.051] [INFO   ] [Init] GameSessionManager created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] RoomManager created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] TickManager created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] SendBufferManager created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] ThreadManager created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] JobTimer created
+[2026-03-03 21:41:01.051] [INFO   ] [Init] GlobalQueue created
+[2026-03-03 21:41:01.052] [INFO   ] ChannelServerConnector: connected to CS 127.0.0.1:9090  serverId=1
+[2026-03-03 21:41:01.052] [INFO   ] [Server] Started on port 8080
+[2026-03-03 21:41:01.053] [INFO   ] [Server] I/O Thread count: 20
+[2026-03-03 21:41:01.055] [INFO   ] [Server] Job Worker Thread count: 20
+[2026-03-03 21:41:01.059] [INFO   ] ========================================
+[2026-03-03 21:41:01.059] [INFO   ] Server Ready! Press 'q' to quit
+[2026-03-03 21:41:01.059] [INFO   ] ========================================
+[2026-03-03 21:41:19.756] [INFO   ] [GameSession] Login  SessionId=1  Name=Warrior_A
+[2026-03-03 21:41:20.068] [INFO   ] [GameSession] Login  SessionId=2  Name=Warrior_B
+[2026-03-03 21:41:22.833] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:28.275] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:33.729] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:39.161] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:44.601] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:50.048] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:41:55.492] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:00.936] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:06.383] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:11.832] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:17.274] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:22.715] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:28.157] [INFO   ] [Stats] Sessions: 2 | Rooms: 1 | Players: 2
+[2026-03-03 21:42:31.763] [ERROR  ] ChannelServerConnector: CS connection closed (recv=-1)

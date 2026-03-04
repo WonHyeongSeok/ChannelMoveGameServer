@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Main">
+      <UniqueIdentifier>{a8be6ae9-a4f2-4d20-998b-a853e904189d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{c2b9dd70-3fbc-473b-bad1-d6093baf9c78}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GameServer.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSession.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="PacketHandler.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSessionManager.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="InterestManager.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="TestAOI.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="GameRoom.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Monster.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="RoomManager.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="SpatialGrid.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="TestSpatialGrid.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="TickManager.cpp">
+      <Filter>Main</Filter>
+    </ClCompile>
+    <ClCompile Include="AuthTokenManager.cpp" />
+    <ClCompile Include="ChannelServerConnector.cpp" />
+    <ClCompile Include="ServerConfig.cpp" />
+    <ClCompile Include="RedisClientStub.cpp" />
+    <ClCompile Include="Logger.cpp" />
+    <ClCompile Include="DBManager.cpp" />
+    <ClCompile Include="DBManagerMySQL.cpp" />
+    <ClCompile Include="IDBManager.cpp" />
+    <ClCompile Include="Guild.cpp" />
+    <ClCompile Include="GuildManager.cpp" />
+    <ClCompile Include="NpcManager.cpp" />
+    <ClCompile Include="QuestManager.cpp" />
+    <ClCompile Include="RankingManager.cpp" />
+    <ClCompile Include="RankingCache.cpp" />
+    <ClCompile Include="DBWorker.cpp" />
+    <ClCompile Include="ItemManager.cpp" />
+    <ClCompile Include="MonsterManager.cpp" />
+    <ClCompile Include="Party.cpp" />
+    <ClCompile Include="PartyManager.cpp" />
+    <ClCompile Include="SkillManager.cpp" />
+    <ClCompile Include="ZoneManager.cpp" />
+    <ClCompile Include="ZoneShardManager.cpp" />
+    <ClCompile Include="..\Proto\Generated\GameProtocol.pb.cc" />
+    <ClCompile Include="Type.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Type.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSession.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="PacketHandler.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSessionManager.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="NetAddress.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="InterestManager.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="GameRoom.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="Monster.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="RoomManager.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="SpatialGrid.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="TickManager.h">
+      <Filter>Main</Filter>
+    </ClInclude>
+    <ClInclude Include="AuthTokenManager.h" />
+    <ClInclude Include="ChannelServerConnector.h" />
+    <ClInclude Include="ServerConfig.h" />
+    <ClInclude Include="IRedisClient.h" />
+    <ClInclude Include="RedisClientStub.h" />
+    <ClInclude Include="Logger.h" />
+    <ClInclude Include="DBManager.h" />
+    <ClInclude Include="DBManagerMySQL.h" />
+    <ClInclude Include="IDBManager.h" />
+    <ClInclude Include="Guild.h" />
+    <ClInclude Include="GuildManager.h" />
+    <ClInclude Include="NpcData.h" />
+    <ClInclude Include="NpcManager.h" />
+    <ClInclude Include="QuestData.h" />
+    <ClInclude Include="QuestManager.h" />
+    <ClInclude Include="RankingManager.h" />
+    <ClInclude Include="RankingCache.h" />
+    <ClInclude Include="DBWorker.h" />
+    <ClInclude Include="ItemData.h" />
+    <ClInclude Include="ItemManager.h" />
+    <ClInclude Include="MonsterManager.h" />
+    <ClInclude Include="ZoneManager.h" />
+    <ClInclude Include="ZoneShardManager.h" />
+    <ClInclude Include="Party.h" />
+    <ClInclude Include="PartyManager.h" />
+    <ClInclude Include="ProtoPacket.h" />
+    <ClInclude Include="SkillData.h" />
+    <ClInclude Include="SkillManager.h" />
+    <ClInclude Include="..\Proto\Generated\GameProtocol.pb.h" />
+  </ItemGroup>
+</Project>

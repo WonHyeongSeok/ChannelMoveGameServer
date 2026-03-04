@@ -1,0 +1,57 @@
+# Visual Studio build output
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+.vs/
+
+# Build output directories
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Bin directory (compiled outputs)
+Bin/
+
+# Lib binaries (keep headers if needed, exclude compiled libs)
+Lib/Debug/
+Lib/Release/
+
+# Compiled binaries
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.iobj
+*.ipdb
+*.obj
+*.o
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+
+# Redis dump
+dump.rdb
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Large test/temp files
+TEst/

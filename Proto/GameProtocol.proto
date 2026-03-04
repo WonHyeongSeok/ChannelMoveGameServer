@@ -1,0 +1,509 @@
+syntax = "proto3";
+
+package GameProtocol;
+
+// ============================================================
+// Packet ID enum
+// ============================================================
+enum PacketID {
+  PKT_NONE          = 0;
+
+  // Client -> Server
+  PKT_C_LOGIN       = 1;
+  PKT_C_MOVE        = 3;
+  PKT_C_ATTACK      = 5;
+  PKT_C_CHAT        = 7;
+
+  // Server -> Client
+  PKT_S_LOGIN       = 2;
+  PKT_S_MOVE        = 4;
+  PKT_S_ATTACK      = 6;
+  PKT_S_CHAT        = 8;
+  PKT_S_ENTER_GAME  = 10;
+  PKT_S_LEAVE_GAME  = 11;
+  PKT_S_HP_CHANGE   = 12;
+  PKT_S_SPAWN_MONSTER = 13;
+  PKT_S_PLAYER_LIST   = 14;
+  PKT_S_EXP_CHANGE    = 15;
+  PKT_S_LEVEL_UP      = 16;
+  PKT_S_RESPAWN       = 17;
+
+  // Zone transfer
+  PKT_C_ZONE_TRANSFER = 18;
+  PKT_S_ZONE_CHANGE   = 19;
+
+  // Party system
+  PKT_C_PARTY_INVITE  = 20;
+  PKT_S_PARTY_INVITE  = 21;
+  PKT_C_PARTY_RESPOND = 22;
+  PKT_S_PARTY_RESULT  = 23;
+  PKT_C_PARTY_LEAVE   = 24;
+  PKT_S_PARTY_UPDATE  = 25;
+
+  // Item system
+  PKT_S_ITEM_DROP        = 26;
+  PKT_C_PICKUP_ITEM      = 27;
+  PKT_S_INVENTORY_UPDATE = 28;
+  PKT_C_USE_ITEM         = 29;
+
+  // Skill system
+  PKT_C_USE_SKILL  = 30;
+  PKT_S_SKILL_USED = 31;
+  PKT_S_MP_CHANGE  = 32;
+
+  // Quest system
+  PKT_C_ACCEPT_QUEST    = 33;
+  PKT_S_QUEST_ACCEPTED  = 34;
+  PKT_C_COMPLETE_QUEST  = 35;
+  PKT_S_QUEST_COMPLETE  = 36;
+  PKT_S_QUEST_PROGRESS  = 37;
+
+  // NPC / Shop system
+  PKT_C_NPC_INTERACT = 38;
+  PKT_S_NPC_DIALOG   = 39;
+  PKT_C_SHOP_BUY     = 40;
+  PKT_S_SHOP_RESULT  = 41;
+
+  // Guild system
+  PKT_C_GUILD_CREATE  = 42;
+  PKT_C_GUILD_INVITE  = 43;
+  PKT_S_GUILD_INVITE  = 44;
+  PKT_C_GUILD_RESPOND = 45;
+  PKT_S_GUILD_UPDATE  = 46;
+  PKT_C_GUILD_LEAVE   = 47;
+  PKT_S_GUILD_RESULT  = 48;
+
+  // Ranking
+  PKT_C_GET_RANKING  = 49;
+  PKT_S_RANKING_LIST = 50;
+
+  // LoginServer-specific
+  PKT_C_LS_LOGIN         = 51;  // C_LOGIN reused (PKT_C_LOGIN=1), this is an alias
+  PKT_S_LOGIN_REDIRECT   = 52;  // LoginServer -> Client: token + game server address
+  PKT_C_CHANNEL_LIST     = 53;
+  PKT_S_CHANNEL_LIST     = 54;
+  PKT_C_CHANNEL_MOVE     = 55;
+  PKT_S_CHANNEL_MOVE     = 56;
+}
+
+// ============================================================
+// Common messages
+// ============================================================
+message Vector3 {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message PlayerInfo {
+  uint64 player_id   = 1;
+  string name        = 2;
+  Vector3 position   = 3;
+  int32 hp           = 4;
+  int32 max_hp       = 5;
+}
+
+message MonsterInfo {
+  uint64 monster_id  = 1;
+  int32 monster_type = 2;
+  Vector3 position   = 3;
+  int32 hp           = 4;
+  int32 max_hp       = 5;
+}
+
+// Item instance in inventory or world-drop context
+message ItemInstanceMsg {
+  uint64 instance_id = 1;
+  int32  item_id     = 2;
+  int32  quantity    = 3;
+}
+
+
+// One NPC shop item entry
+message ShopItemMsg {
+  int32 item_id = 1;
+  int32 price   = 2;
+}
+
+// One entry in the ranking leaderboard
+message RankEntryMsg {
+  uint64 player_id   = 1;
+  string player_name = 2;
+  int32  level       = 3;
+  int32  kill_count  = 4;
+}
+
+// ============================================================
+// Chat channel
+// ============================================================
+enum ChatChannel {
+  CHAT_NORMAL  = 0;
+  CHAT_WHISPER = 1;
+  CHAT_PARTY   = 2;
+  CHAT_GLOBAL  = 3;
+  CHAT_GUILD   = 4;
+}
+
+// ============================================================
+// Client -> Server packets
+// ============================================================
+message C_LOGIN {
+  string name  = 1;
+  string token = 2;  // auth token from LoginServer (empty = direct dev connection)
+}
+
+message C_MOVE {
+  Vector3 position = 1;
+  float dir_x      = 2;
+  float dir_z      = 3;
+}
+
+message C_ATTACK {
+  uint64 target_id = 1;
+}
+
+message C_CHAT {
+  string      message     = 1;
+  ChatChannel channel     = 2;
+  string      target_name = 3;
+}
+
+// Invite another player to a party by name
+message C_PARTY_INVITE {
+  string target_name = 1;
+}
+
+// Accept or decline a party invitation
+message C_PARTY_RESPOND {
+  bool accept = 1;
+}
+
+// Leave current party (empty body — no payload needed)
+message C_PARTY_LEAVE {
+}
+
+// Pick up a world-drop item by its drop ID
+message C_PICKUP_ITEM {
+  uint64 drop_id = 1;
+}
+
+// Consume one of an item stack from inventory
+message C_USE_ITEM {
+  int32 item_id = 1;
+}
+
+// Use a skill, optionally targeting a specific entity
+message C_USE_SKILL {
+  int32  skill_id  = 1;
+  uint64 target_id = 2;  // 0 = no explicit target (AoE / self)
+}
+
+// Zone transfer request
+message C_ZONE_TRANSFER {
+  int32 target_zone_id = 1;
+}
+
+
+// Accept a quest from an NPC
+message C_ACCEPT_QUEST {
+  int32 quest_id = 1;
+}
+
+// Turn in a completed quest
+message C_COMPLETE_QUEST {
+  int32 quest_id = 1;
+  int32 npc_id   = 2;
+}
+
+// Interact with an NPC (open dialog / shop)
+message C_NPC_INTERACT {
+  int32 npc_id = 1;
+}
+
+// Buy one unit of an item from a shop NPC
+message C_SHOP_BUY {
+  int32 npc_id  = 1;
+  int32 item_id = 2;
+}
+
+// Create a new guild
+message C_GUILD_CREATE {
+  string guild_name = 1;
+}
+
+// Invite a player to your guild by name
+message C_GUILD_INVITE {
+  string target_name = 1;
+}
+
+// Accept or decline a guild invitation
+message C_GUILD_RESPOND {
+  bool accept = 1;
+}
+
+// Leave current guild
+message C_GUILD_LEAVE {
+}
+
+// Request ranking list (sort_type: 0=by level, 1=by kills)
+message C_GET_RANKING {
+  int32 sort_type = 1;
+  int32 count     = 2;
+}
+
+// ============================================================
+// Server -> Client packets
+// ============================================================
+
+// Sent by LoginServer on successful authentication
+message S_LOGIN_REDIRECT {
+  bool   success         = 1;
+  string token           = 2;   // auth token to present to GameServer
+  string game_server_ip  = 3;   // game server to connect to
+  int32  game_server_port = 4;
+  uint64 player_id       = 5;
+  string message         = 6;
+}
+
+// LoginServer-only login packet (includes password)
+message C_LS_LOGIN {
+  string name     = 1;
+  string password = 2;
+}
+
+message S_LOGIN {
+  bool   success   = 1;
+  uint64 player_id = 2;
+  string msg       = 3;
+}
+
+message S_MOVE {
+  uint64  player_id = 1;
+  Vector3 position  = 2;
+  float   dir_x     = 3;
+  float   dir_z     = 4;
+}
+
+message S_ATTACK {
+  uint64 attacker_id = 1;
+  uint64 target_id   = 2;
+  int32  damage      = 3;
+}
+
+message S_CHAT {
+  uint64      player_id   = 1;
+  string      player_name = 2;
+  string      message     = 3;
+  ChatChannel channel     = 4;
+}
+
+message S_ENTER_GAME {
+  uint64     player_id = 1;
+  Vector3    position  = 2;
+  PlayerInfo my_info   = 3;
+}
+
+message S_LEAVE_GAME {
+  uint64 player_id = 1;
+}
+
+message S_HP_CHANGE {
+  uint64 object_id  = 1;
+  bool   is_monster = 2;
+  int32  hp         = 3;
+  int32  max_hp     = 4;
+  int32  damage     = 5;
+  bool   is_dead    = 6;
+}
+
+message S_SPAWN_MONSTER {
+  MonsterInfo monster = 1;
+}
+
+message S_PLAYER_LIST {
+  repeated PlayerInfo players = 1;
+}
+
+message S_EXP_CHANGE {
+  uint64 player_id     = 1;
+  int32  exp_gained    = 2;
+  int32  current_exp   = 3;
+  int32  exp_needed    = 4;
+  int32  current_level = 5;
+}
+
+message S_LEVEL_UP {
+  uint64 player_id   = 1;
+  int32  new_level   = 2;
+  int32  new_max_hp  = 3;
+  int32  new_attack  = 4;
+  int32  new_defense = 5;
+  int32  new_max_mp  = 6;
+}
+
+message S_RESPAWN {
+  uint64  player_id = 1;
+  Vector3 position  = 2;
+  int32   hp        = 3;
+  int32   max_hp    = 4;
+}
+
+message S_ZONE_CHANGE {
+  int32   zone_id        = 1;
+  string  zone_name      = 2;
+  Vector3 spawn_position = 3;
+}
+
+// Notify target player that they received a party invitation
+message S_PARTY_INVITE {
+  uint64 inviter_id   = 1;
+  string inviter_name = 2;
+  uint64 party_id     = 3;
+}
+
+// Result of accepting or creating a party (sent to both sides)
+message S_PARTY_RESULT {
+  bool             success    = 1;
+  string           message    = 2;
+  repeated uint64  member_ids = 3;
+}
+
+// Party membership changed (member joined or left)
+message S_PARTY_UPDATE {
+  repeated uint64 member_ids = 1;
+  string          message    = 2;
+}
+
+// A world drop spawned at a position
+message S_ITEM_DROP {
+  uint64  drop_id  = 1;
+  int32   item_id  = 2;
+  int32   quantity = 3;
+  Vector3 position = 4;
+}
+
+// Inventory state after pickup or use
+message S_INVENTORY_UPDATE {
+  repeated ItemInstanceMsg items = 1;
+}
+
+// A skill was used; contains the net effect (damage dealt or HP healed)
+message S_SKILL_USED {
+  uint64 player_id   = 1;
+  int32  skill_id    = 2;
+  uint64 target_id   = 3;
+  int32  effect_value = 4;
+}
+
+// MP changed (after skill use or natural restore)
+message S_MP_CHANGE {
+  uint64 player_id = 1;
+  int32  mp        = 2;
+  int32  max_mp    = 3;
+}
+
+// Quest accepted confirmation
+message S_QUEST_ACCEPTED {
+  bool   success  = 1;
+  int32  quest_id = 2;
+  string message  = 3;
+}
+
+// Quest completion reward notification
+message S_QUEST_COMPLETE {
+  bool   success     = 1;
+  int32  quest_id    = 2;
+  string quest_name  = 3;
+  int32  exp_reward  = 4;
+  int32  gold_reward = 5;
+  string message     = 6;
+}
+
+// Progress update after a monster kill ticks a quest
+message S_QUEST_PROGRESS {
+  int32 quest_id  = 1;
+  int32 progress  = 2;
+  int32 required  = 3;
+  bool  completed = 4;
+}
+
+// NPC dialog sent after C_NPC_INTERACT
+message S_NPC_DIALOG {
+  int32  npc_id      = 1;
+  string npc_name    = 2;
+  string dialog_text = 3;
+  int32  quest_id    = 4;
+  repeated ShopItemMsg shop_items = 5;
+}
+
+// Result of a shop purchase
+message S_SHOP_RESULT {
+  bool   success   = 1;
+  string message   = 2;
+  int32  gold_left = 3;
+  repeated ItemInstanceMsg inventory = 4;
+}
+
+// Notify invitee of a guild invitation
+message S_GUILD_INVITE {
+  uint64 guild_id     = 1;
+  string guild_name   = 2;
+  uint64 inviter_id   = 3;
+  string inviter_name = 4;
+}
+
+// Guild membership update (sent to all online members)
+message S_GUILD_UPDATE {
+  uint64 guild_id   = 1;
+  string guild_name = 2;
+  repeated uint64 member_ids = 3;
+  string message    = 4;
+}
+
+// Result of guild create / invite / leave
+message S_GUILD_RESULT {
+  bool   success  = 1;
+  string message  = 2;
+  uint64 guild_id = 3;
+}
+
+// Ranking leaderboard response
+message S_RANKING_LIST {
+  int32 sort_type                = 1;
+  repeated RankEntryMsg entries  = 2;
+}
+
+// ============================================================
+//  Channel system packets (Tier 5)
+// ============================================================
+
+// One channel entry in the list
+message ChannelInfo {
+  uint32 server_id       = 1;
+  string channel_name    = 2;
+  uint32 current_players = 3;
+  uint32 max_players     = 4;
+  bool   available       = 5;
+}
+
+// Client -> GS: request channel list
+message C_CHANNEL_LIST {}
+
+// GS -> Client: channel list response
+message S_CHANNEL_LIST {
+  repeated ChannelInfo channels = 1;
+}
+
+// Client -> GS-A: request channel move
+message C_CHANNEL_MOVE {
+  uint32 target_server_id = 1;
+}
+
+// GS-A -> Client: channel move result
+message S_CHANNEL_MOVE {
+  bool   success    = 1;
+  string target_ip  = 2;
+  uint32 target_port= 3;
+  string token      = 4;
+  string message    = 5;
+}
